@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Research · Marc Dorpema</title>
 
-  <!-- Unbounded font -->
+  <!-- Charis SIL font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Charis+SIL:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
@@ -13,7 +13,7 @@
   <style>
     /* (Optional) global cursor for the page background */
     html, body { cursor: crosshair; }
-    
+
     /* Hollow black diamond on links/buttons, with PNG fallback */
     a, button {
       cursor:
@@ -23,15 +23,20 @@
 
     :root { --gap: 24px; --text: #000; --maxw: 900px; }
     * { box-sizing: border-box; }
-    html, body { height: 100%; }
+
+    /* Let the page grow with its content instead of locking to viewport height */
+    html, body { height:auto; min-height:100%; background:#fff; }
+
     body{
-      margin:0; min-height:100svh; color:var(--text);
+      margin:0; color:var(--text);
       font-family: "Charis SIL", Palatino, Georgia, serif;
-      line-height:1.5; display:grid; place-items:stretch; background:#000;
+      line-height:1.5; display:block;
     }
 
     .hero{
-      position:relative; min-height:100svh;
+      position:relative;
+      min-height:100vh;
+      min-height:100dvh;
       display:grid; grid-template-rows:auto 1fr auto; /* top nav, content, bottom label */
       background:center / cover no-repeat url("background.jpg");
       isolation:isolate;
@@ -39,6 +44,7 @@
     .hero::before{
       content:""; position:absolute; inset:0; z-index:0;
       background:rgba(255,255,255,0.75); /* white overlay */
+      pointer-events:none;
     }
 
     .topnav{
@@ -57,22 +63,23 @@
     }
     .copy{ width:100%; max-width:var(--maxw); color:var(--text); }
     .copy h2{ margin:18px 0 12px; font-size:clamp(24px,3vw,30px); }
+
     /* No bullets + tighter left edge */
     .pub-list{
-      list-style: none; 
+      list-style: none;
       padding-left: 0;
       margin: 10px 0 0;
       font-size:clamp(15px,2vw,20px);
     }
-    
-    /* More space between items + a touch more line height */
+
+    /* More space within each item */
     .pub-list li{
-      line-height: 1.65;                               /* more space within each item */
+      line-height: 1.65;
     }
-    
+
     /* Only add vertical space between successive items */
     .pub-list li + li{
-      margin-top: clamp(12px, 2.4vh, 22px);            /* spacing between lines in a section */
+      margin-top: clamp(12px, 2.4vh, 22px);
     }
 
     .title{ font-weight:700; }          /* bold titles only */
@@ -86,46 +93,30 @@
     }
 
     .sc{
-      text-transform: lowercase;                 /* give the browser lowercase to convert */
-      font-variant-caps: small-caps;             /* Word-style small caps */
-      font-feature-settings: "smcp" 1, "c2sc" 1; /* graceful fallback */
+      text-transform: lowercase;
+      font-variant-caps: small-caps;
+      font-feature-settings: "smcp" 1, "c2sc" 1;
       letter-spacing: .04em;
     }
-    
-    /* Make the first letter full-size (bigger) like Word */
+
+    /* Make the first letter full-size */
     .sc::first-letter{
-      text-transform: uppercase;  /* show as a full cap */
-      font-variant-caps: normal;  /* not small-caps for the first letter */
-    }
-    /* === MOBILE-ONLY OVERRIDES === */
-    /* Triggers on small screens OR touch-only devices */
-    @media (max-width: 768px), (hover: none) and (pointer: coarse) {
-      /* 1) Let the page grow & scroll */
-      html, body { height: auto; }   /* undo any height:100% */
-      body { display: block; }        /* undo display:grid on body */
-    
-      /* 2) Make the hero simple and resilient on mobile */
-      .hero {
-        display: flex;
-        flex-direction: column;       /* top nav, content, bottom label */
-        min-height: 100vh;
-        align-content: stretch;
-      }
-      /* Prefer dynamic viewport height on modern mobile browsers */
-      @supports (min-height: 100dvh) {
-        .hero { min-height: 100dvh; }
-      }
-    
-      /* 3) Middle section expands (pick the one you have) */
-      .about, .spacer { flex: 1 0 auto; }
-    
-      /* 4) Overlay shouldn’t block taps */
-      .hero::before, .hero-media { pointer-events: none; }
-    
-      /* Optional: avoid fancy cursor on touch */
-      a, button { cursor: pointer; }
+      text-transform: uppercase;
+      font-variant-caps: normal;
     }
 
+    /* === MOBILE-ONLY OVERRIDES === */
+    @media (max-width: 768px), (hover: none) and (pointer: coarse) {
+      .hero {
+        display: flex;
+        flex-direction: column;
+        align-content: stretch;
+      }
+      .content { flex: 1 0 auto; }
+
+      /* Avoid fancy cursor on touch */
+      a, button { cursor: pointer; }
+    }
   </style>
 </head>
 <body>
@@ -143,14 +134,13 @@
 
         <h2>Peer-Reviewed Journal Articles</h2>
         <ul class="pub-list">
-         <li>
-             "From Ludwigshafen to Longwy: Capitalism, Neoliberalism, and Development in the European Project
-           </a>," forthcoming in <em>Contemporary European History</em>.
-           </li>
           <li>
-          <a class="title" href="https://doi.org/10.1017/S1479244326100547" target="_blank" rel="noopener">
+            <span class="title">"From Ludwigshafen to Longwy: Capitalism, Neoliberalism, and Development in the European Project,"</span> forthcoming in <em>Contemporary European History</em>.
+          </li>
+          <li>
+            <a class="title" href="https://doi.org/10.1017/S1479244326100547" target="_blank" rel="noopener">
               "Assembling Eurocapitalism
-             </a>," <em>Modern Intellectual History</em> 23, no. 2 (2026): 439-63.
+            </a>," <em>Modern Intellectual History</em> 23, no. 2 (2026): 439-63.
           </li>
           <li>
             <a class="title" href="https://www.tandfonline.com/doi/abs/10.1080/13642529.2023.2215651" target="_blank" rel="noopener">
