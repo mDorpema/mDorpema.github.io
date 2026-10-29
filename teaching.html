@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Teaching · Marc Dorpema</title>
 
-  <!-- Unbounded font -->
+  <!-- Charis SIL font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Charis+SIL:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
@@ -13,7 +13,7 @@
   <style>
     /* (Optional) global cursor for the page background */
     html, body { cursor: crosshair; }
-    
+
     /* Hollow black diamond on links/buttons, with PNG fallback */
     a, button {
       cursor:
@@ -23,15 +23,20 @@
 
     :root { --gap: 24px; --text: #000; --maxw: 900px; }
     * { box-sizing: border-box; }
-    html, body { height: 100%; }
+
+    /* Let the page grow with its content instead of locking to viewport height */
+    html, body { height:auto; min-height:100%; background:#fff; }
+
     body{
-      margin:0; min-height:100svh; color:var(--text);
+      margin:0; color:var(--text);
       font-family: "Charis SIL", Palatino, Georgia, serif;
-      line-height:1.5; display:grid; place-items:stretch; background:#000;
+      line-height:1.5; display:block;
     }
 
     .hero{
-      position:relative; min-height:100svh;
+      position:relative;
+      min-height:100vh;
+      min-height:100dvh;
       display:grid; grid-template-rows:auto 1fr auto; /* top nav, content, bottom label */
       background:center / cover no-repeat url("background.jpg");
       isolation:isolate;
@@ -39,6 +44,7 @@
     .hero::before{
       content:""; position:absolute; inset:0; z-index:0;
       background:rgba(255,255,255,0.75);
+      pointer-events:none;
     }
 
     .topnav{
@@ -57,10 +63,10 @@
       font-size:clamp(15px,2vw,20px);
     }
     .copy{ width:100%; max-width:var(--maxw); color:var(--text); }
-    .intro{ margin:0 0 10px; }
+    .intro{ margin:0 0 18px; }
 
     .section-title{
-      margin:20px 0 8px; font-weight:700;
+      margin:24px 0 12px; font-weight:700;
       font-size:clamp(20px,2.4vw,26px);
     }
     .course-list{
@@ -69,75 +75,48 @@
       margin: 10px 0 0;
       font-size:clamp(16px,2vw,20px);
     }
-    
+
     /* More breathing room within each item */
     .course-list li{
       line-height: 1.65;
     }
-    
+
     /* Extra space between items */
     .course-list li + li{
       margin-top: clamp(12px, 2.4vh, 22px);
     }
-    
-  .intro{
-    margin: 0 0 18px;
-  }
-    
-    /* Give section headings a bit more air */
-    .section-title{
-      margin: 24px 0 12px;
-    }
-
 
     .page-label{
       z-index:1; padding:var(--gap); text-align:center;
       font-size:clamp(24px,3.2vw,32px); font-weight:700; color:var(--text);
       letter-spacing:.04em; user-select:none; pointer-events:none;
     }
-    
+
     .sc{
-      text-transform: lowercase;                 /* give the browser lowercase to convert */
-      font-variant-caps: small-caps;             /* Word-style small caps */
-      font-feature-settings: "smcp" 1, "c2sc" 1; /* graceful fallback */
+      text-transform: lowercase;
+      font-variant-caps: small-caps;
+      font-feature-settings: "smcp" 1, "c2sc" 1;
       letter-spacing: .04em;
     }
-    
-    /* Make the first letter full-size (bigger) like Word */
+
+    /* Make the first letter full-size */
     .sc::first-letter{
-      text-transform: uppercase;  /* show as a full cap */
-      font-variant-caps: normal;  /* not small-caps for the first letter */
+      text-transform: uppercase;
+      font-variant-caps: normal;
     }
 
-  /* === MOBILE-ONLY OVERRIDES === */
-    /* Triggers on small screens OR touch-only devices */
+    /* === MOBILE-ONLY OVERRIDES === */
     @media (max-width: 768px), (hover: none) and (pointer: coarse) {
-      /* 1) Let the page grow & scroll */
-      html, body { height: auto; }   /* undo any height:100% */
-      body { display: block; }        /* undo display:grid on body */
-    
-      /* 2) Make the hero simple and resilient on mobile */
       .hero {
         display: flex;
-        flex-direction: column;       /* top nav, content, bottom label */
-        min-height: 100vh;
+        flex-direction: column;
         align-content: stretch;
       }
-      /* Prefer dynamic viewport height on modern mobile browsers */
-      @supports (min-height: 100dvh) {
-        .hero { min-height: 100dvh; }
-      }
-    
-      /* 3) Middle section expands (pick the one you have) */
-      .about, .spacer { flex: 1 0 auto; }
-    
-      /* 4) Overlay shouldn’t block taps */
-      .hero::before, .hero-media { pointer-events: none; }
-    
-      /* Optional: avoid fancy cursor on touch */
+      .content { flex: 1 0 auto; }
+
+      /* Avoid fancy cursor on touch */
       a, button { cursor: pointer; }
     }
-
   </style>
 </head>
 <body>
